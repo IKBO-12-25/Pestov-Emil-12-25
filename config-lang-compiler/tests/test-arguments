@@ -1,0 +1,1 @@
+./gradlew run --quiet --args="-i examples/web_server.cfg"
