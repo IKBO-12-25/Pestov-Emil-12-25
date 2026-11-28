@@ -1,0 +1,28 @@
+# Инициализация исходного массива по адресам 10..14
+stack = 11
+mem[10] = stack
+stack = 22
+mem[11] = stack
+stack = 33
+mem[12] = stack
+stack = 44
+mem[13] = stack
+stack = 55
+mem[14] = stack
+
+# Копирование массива из адресов 10..14 в адреса 20..24
+stack = 10
+stack = mem[stack]
+mem[20] = stack
+stack = 11
+stack = mem[stack]
+mem[21] = stack
+stack = 12
+stack = mem[stack]
+mem[22] = stack
+stack = 13
+stack = mem[stack]
+mem[23] = stack
+stack = 14
+stack = mem[stack]
+mem[24] = stack

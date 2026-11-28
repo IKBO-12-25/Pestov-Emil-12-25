@@ -2,7 +2,7 @@
 set -euo pipefail
 
 if [ "$#" -lt 1 ]; then
-  echo "Usage: ./run.sh <test|asm> [args...]"
+  echo "Usage: ./run.sh <test|asm|run> [args...]"
   exit 1
 fi
 
@@ -20,7 +20,10 @@ case "$COMMAND" in
     "$GRADLE_CMD" test --info
     ;;
   asm)
-    "$GRADLE_CMD" run --quiet --args="$*"
+    "$GRADLE_CMD" run --quiet --args="asm $*"
+    ;;
+  run)
+    "$GRADLE_CMD" run --quiet --args="run $*"
     ;;
   *)
     echo "Unknown command: $COMMAND"
