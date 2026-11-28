@@ -29,8 +29,7 @@ public final class UvmInterpreter {
             case Instruction.LoadConst cmd -> stack.push(cmd.value());
             case Instruction.ReadMemory ignored -> executeReadMemory(memory, stack);
             case Instruction.WriteMemory cmd -> executeWriteMemory(cmd, memory, stack);
-            case Instruction.ShiftRight ignored -> throw new UnsupportedOperationException(
-                    "ShiftRight ALU instruction is not implemented yet");
+            case Instruction.ShiftRight cmd -> executeShiftRight(cmd, memory, stack);
         }
     }
 
@@ -45,6 +44,17 @@ public final class UvmInterpreter {
         long value = popOperand(stack);
         int address = Math.toIntExact(cmd.address());
         memory.writeData(address, value);
+    }
+
+    private void executeShiftRight(
+            Instruction.ShiftRight cmd, UvmMemory memory, Deque<Long> stack) {
+        long firstOperand = popOperand(stack);
+        int shiftAddress = Math.toIntExact(cmd.address());
+        long shiftAmount = memory.readData(shiftAddress);
+        long baseAddress = popOperand(stack);
+        int targetAddress = Math.toIntExact(baseAddress + cmd.offset());
+        long result = firstOperand >>> shiftAmount;
+        memory.writeData(targetAddress, result);
     }
 
     private long popOperand(Deque<Long> stack) {

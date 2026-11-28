@@ -1,0 +1,29 @@
+# Запись величин сдвига в память данных по адресам 0..3
+stack = 2
+mem[0] = stack
+stack = 3
+mem[1] = stack
+stack = 1
+mem[2] = stack
+stack = 4
+mem[3] = stack
+
+# 256 >>> 2 = 64 -> mem[10 + 0]
+stack = 10
+stack = 256
+mem[stack + 0] = stack >>> mem[0]
+
+# 1024 >>> 3 = 128 -> mem[10 + 1]
+stack = 10
+stack = 1024
+mem[stack + 1] = stack >>> mem[1]
+
+# 2147483648 (0x80000000) >>> 1 = 1073741824 (0x40000000) -> mem[10 + 2]
+stack = 10
+stack = 2147483648
+mem[stack + 2] = stack >>> mem[2]
+
+# 15 >>> 4 = 0 -> mem[10 + 3]
+stack = 10
+stack = 15
+mem[stack + 3] = stack >>> mem[3]
