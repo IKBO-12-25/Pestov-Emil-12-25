@@ -1,0 +1,1 @@
+./run.sh asm "tests/spec_test.uvm build/spec_test.bin --test"
