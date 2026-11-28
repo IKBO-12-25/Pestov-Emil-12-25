@@ -1,1 +1,23 @@
 ./run.sh asm "tests/spec_test.uvm build/spec_test.bin --test"
+
+./run.sh asm tests/spec_test.uvm build/spec_test.bin --test
+
+./run.sh asm tests/copy_array.uvm build/copy_array.bin
+./run.sh run build/copy_array.bin build/copy_dump.xml 10-24
+cat build/copy_dump.xml
+
+./run.sh asm tests/alu_shift_right.uvm build/alu_shift_right.bin
+./run.sh run build/alu_shift_right.bin build/alu_dump.xml 10-13
+cat build/alu_dump.xml
+
+./run.sh asm tests/task_vectors_basic.uvm build/task_basic.bin
+./run.sh run build/task_basic.bin build/task_basic_dump.xml 100-105
+cat build/task_basic_dump.xml
+
+./run.sh asm tests/task_vectors_edge.uvm build/task_edge.bin
+./run.sh run build/task_edge.bin build/task_edge_dump.xml 100-105
+cat build/task_edge_dump.xml
+
+./run.sh asm tests/task_vectors_masks.uvm build/task_masks.bin
+./run.sh run build/task_masks.bin build/task_masks_dump.xml 300-305
+cat build/task_masks_dump.xml

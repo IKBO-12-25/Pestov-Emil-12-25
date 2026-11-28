@@ -1,0 +1,59 @@
+# Пример 1: поэлементный логический сдвиг вправо (базовые данные)
+# Вектор 1 по адресам 100..105
+stack = 64
+mem[100] = stack
+stack = 120
+mem[101] = stack
+stack = 255
+mem[102] = stack
+stack = 512
+mem[103] = stack
+stack = 1000
+mem[104] = stack
+stack = 4096
+mem[105] = stack
+
+# Вектор 2 (величины сдвига) по адресам 200..205
+stack = 1
+mem[200] = stack
+stack = 2
+mem[201] = stack
+stack = 3
+mem[202] = stack
+stack = 4
+mem[203] = stack
+stack = 5
+mem[204] = stack
+stack = 6
+mem[205] = stack
+
+# Вычисление v1[i] = v1[i] >>> v2[i] для i = 0..5
+stack = 100
+stack = 100
+stack = mem[stack]
+mem[stack + 0] = stack >>> mem[200]
+
+stack = 100
+stack = 101
+stack = mem[stack]
+mem[stack + 1] = stack >>> mem[201]
+
+stack = 100
+stack = 102
+stack = mem[stack]
+mem[stack + 2] = stack >>> mem[202]
+
+stack = 100
+stack = 103
+stack = mem[stack]
+mem[stack + 3] = stack >>> mem[203]
+
+stack = 100
+stack = 104
+stack = mem[stack]
+mem[stack + 4] = stack >>> mem[204]
+
+stack = 100
+stack = 105
+stack = mem[stack]
+mem[stack + 5] = stack >>> mem[205]

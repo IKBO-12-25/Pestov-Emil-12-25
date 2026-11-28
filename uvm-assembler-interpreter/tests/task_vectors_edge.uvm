@@ -1,0 +1,59 @@
+# Пример 2: граничные случаи (нули, нулевой сдвиг, старшие биты 32-бит)
+# Вектор 1 по адресам 100..105
+stack = 0
+mem[100] = stack
+stack = 42
+mem[101] = stack
+stack = 15
+mem[102] = stack
+stack = 2147483648
+mem[103] = stack
+stack = 4294967295
+mem[104] = stack
+stack = 1023
+mem[105] = stack
+
+# Вектор 2 (величины сдвига) по адресам 200..205
+stack = 3
+mem[200] = stack
+stack = 0
+mem[201] = stack
+stack = 4
+mem[202] = stack
+stack = 1
+mem[203] = stack
+stack = 16
+mem[204] = stack
+stack = 10
+mem[205] = stack
+
+# Вычисление v1[i] = v1[i] >>> v2[i] для i = 0..5
+stack = 100
+stack = 100
+stack = mem[stack]
+mem[stack + 0] = stack >>> mem[200]
+
+stack = 100
+stack = 101
+stack = mem[stack]
+mem[stack + 1] = stack >>> mem[201]
+
+stack = 100
+stack = 102
+stack = mem[stack]
+mem[stack + 2] = stack >>> mem[202]
+
+stack = 100
+stack = 103
+stack = mem[stack]
+mem[stack + 3] = stack >>> mem[203]
+
+stack = 100
+stack = 104
+stack = mem[stack]
+mem[stack + 4] = stack >>> mem[204]
+
+stack = 100
+stack = 105
+stack = mem[stack]
+mem[stack + 5] = stack >>> mem[205]
