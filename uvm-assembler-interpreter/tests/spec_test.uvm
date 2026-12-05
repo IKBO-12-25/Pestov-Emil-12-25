@@ -1,0 +1,5 @@
+# Тесты из спецификации УВМ
+stack = 457
+stack = mem[stack]
+mem[267] = stack
+mem[stack + 491] = stack >>> mem[101]

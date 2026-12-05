@@ -1,2 +1,0 @@
-./gradlew run --quiet --args="-i examples/web_server.cfg"
-./gradlew run --quiet --args="-i examples/game_physics.cfg"

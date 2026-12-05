@@ -1,0 +1,59 @@
+# Пример 3: извлечение старших байтов и битовых полей (адреса 300..305)
+# Вектор 1 по адресам 300..305
+stack = 65536
+mem[300] = stack
+stack = 16777216
+mem[301] = stack
+stack = 987654
+mem[302] = stack
+stack = 131071
+mem[303] = stack
+stack = 8388608
+mem[304] = stack
+stack = 305419896
+mem[305] = stack
+
+# Вектор 2 (величины сдвига) по адресам 400..405
+stack = 8
+mem[400] = stack
+stack = 16
+mem[401] = stack
+stack = 4
+mem[402] = stack
+stack = 7
+mem[403] = stack
+stack = 20
+mem[404] = stack
+stack = 24
+mem[405] = stack
+
+# Вычисление v1[i] = v1[i] >>> v2[i] для i = 0..5
+stack = 300
+stack = 300
+stack = mem[stack]
+mem[stack + 0] = stack >>> mem[400]
+
+stack = 300
+stack = 301
+stack = mem[stack]
+mem[stack + 1] = stack >>> mem[401]
+
+stack = 300
+stack = 302
+stack = mem[stack]
+mem[stack + 2] = stack >>> mem[402]
+
+stack = 300
+stack = 303
+stack = mem[stack]
+mem[stack + 3] = stack >>> mem[403]
+
+stack = 300
+stack = 304
+stack = mem[stack]
+mem[stack + 4] = stack >>> mem[404]
+
+stack = 300
+stack = 305
+stack = mem[stack]
+mem[stack + 5] = stack >>> mem[405]
